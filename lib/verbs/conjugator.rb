@@ -266,13 +266,13 @@ module Verbs
 
       case verb.to_s
       when /(#{CONSONANT_PATTERN}e|ye|oe|nge|ie|ee|ue)$/
-        infinitive.concat('d').to_sym
+        "#{infinitive}d".to_sym
       when /#{CONSONANT_PATTERN}y$/
         infinitive.gsub(/y$/, 'ied').to_sym
       when /c$/
         infinitive.gsub(/c$/, 'cked').to_sym
       else
-        infinitive.concat('ed').to_sym
+        "#{infinitive}ed".to_sym
       end
     end
 
@@ -280,7 +280,7 @@ module Verbs
     # Params:
     # * verb, apply double consonant to this
     def regular_preterite_with_doubled_terminal_consonant_for(verb)
-      regular_preterite_for verb.to_s.concat(verb.to_s[-1, 1]).to_sym
+      regular_preterite_for "#{verb}#{verb.to_s[-1, 1]}".to_sym
     end
 
     # Apply proper rules to consonant endings
@@ -290,7 +290,7 @@ module Verbs
       if /c$/ =~ verb.to_s
         present_participle verb.to_sym
       else
-        present_participle verb.to_s.concat(verb.to_s[-1, 1]).to_sym
+        present_participle "#{verb}#{verb.to_s[-1, 1]}".to_sym
       end
     end
 
